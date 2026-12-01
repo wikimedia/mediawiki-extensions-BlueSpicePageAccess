@@ -8,7 +8,12 @@ use MediaWiki\SpecialPage\SpecialPage;
 class PageAccess extends SpecialPage {
 
 	public function __construct() {
-		parent::__construct( 'PageAccess', 'pageaccess-viewspecialpage' );
+		parent::__construct( 'PageAccess' );
+	}
+
+	/** @inheritDoc */
+	public function getRestriction(): string {
+		return 'pageaccess-viewspecialpage';
 	}
 
 	/**
